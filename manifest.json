@@ -1,7 +1,7 @@
 {
 	"id": "copy-to-html",
 	"name": "Copy to HTML",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"minAppVersion": "0.15.0",
 	"description": "Copy notes as formatted HTML to the clipboard.",
 	"author": "David Betz",
