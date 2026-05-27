@@ -13,9 +13,21 @@ An [Obsidian](https://obsidian.md) plugin that copies notes as formatted HTML to
 
 ## Usage
 
-1. Open the command palette in Obsidian
-2. Type "Copy to HTML"
-3. Select the command to copy the current note as formatted HTML to the clipboard
+This plugin provides two commands in the Obsidian Command Palette (`Cmd + P` or `Ctrl + P`). Both commands are **editor-specific**, meaning they will only appear in the Command Palette when you have an active Markdown note open and your cursor is focused inside the editor.
+
+### 1. Copy selection as HTML
+*   **How it works**: Copies only the text you have manually highlighted.
+*   **Steps to use**:
+    1. Highlight/select any portion of text in your note.
+    2. Open the Command Palette (`Cmd/Ctrl + P`) and type `Copy selection as HTML`.
+    3. Run the command to copy the formatted HTML to your clipboard.
+
+### 2. Copy section as HTML
+*   **How it works**: Automatically identifies the Markdown heading at or above your cursor, highlights the entire section under that heading (excluding any trailing separators like `---` and blank lines), and copies it.
+*   **Steps to use**:
+    1. Place your cursor anywhere in the text under a heading (or directly on the heading line itself). No manual text selection is needed.
+    2. Open the Command Palette (`Cmd/Ctrl + P`) and type `Copy section as HTML`.
+    3. Run the command. The plugin will automatically select and copy the section to your clipboard.
 
 ## Development
 
