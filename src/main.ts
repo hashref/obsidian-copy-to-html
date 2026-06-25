@@ -64,6 +64,30 @@ export default class CopyToHTMLPlugin extends Plugin {
 			},
 		});
 
+		this.addCommand({
+			id: 'copy-section',
+			name: 'Copy section',
+			editorCallback: async (editor: Editor, view: MarkdownView) => {
+				const range = this.getHeadingSectionRange(editor);
+
+				if (!range) {
+					new Notice('No heading found at or above cursor.');
+					return;
+				}
+
+				try {
+					editor.setSelection(range.from, range.to);
+					const selectedText = editor.getRange(range.from, range.to);
+					await navigator.clipboard.writeText(selectedText);
+					new Notice('Section copied!');
+				} catch (err) {
+					console.error('Copy section failed:', err);
+					new Notice('Failed to copy section. See console for details.');
+				}
+			},
+		});
+
+
 		// Register the settings tab
 		this.addSettingTab(new CopyToHTMLSettingTab(this.app, this));
 	}
